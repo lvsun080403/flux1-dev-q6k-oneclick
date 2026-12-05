@@ -1,0 +1,18 @@
+{
+  "slug": "flux1-dev-q6k",
+  "prompt": "a weathered brass pocket watch on wet black stone, macro photograph, sharp focus, studio rim light",
+  "seed": 12345,
+  "size": 1024,
+  "steps": 20,
+  "image": "verify_flux1-dev-q6k_1796362197.png",
+  "phash": "1100100111011011001101000100100111001111001001000011110010010011",
+  "rgb_sha256": "6d5d56188bc00157ae92b70603354f87e598e7f9ba285047a2a8c617c40135f9",
+  "elapsed_s": 90.1,
+  "runs": [
+    91.5,
+    89.3,
+    90.1
+  ],
+  "cold_s": 89.1,
+  "created_at": "2026-12-04T13:29:57"
+}

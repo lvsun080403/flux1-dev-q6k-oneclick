@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "package": {
+    "name": "FLUX.1-dev Q6_K",
+    "slug": "flux1-dev-q6k",
+    "model_id": "flux-dev-q6k",
+    "comfy_port": 8190,
+    "gateway_port": 18210,
+    "default_size": 1024,
+    "default_steps": 20,
+    "default_cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "backend": "flux",
+    "installed_hint": "D:\\AI\\FLUX.1-dev-Q6K",
+    "perf": {
+      "measured_at": "2026-12-04",
+      "device": "RTX 5070 Ti Laptop GPU 12GB",
+      "baseline_elapsed_s": 90.1,
+      "baseline_runs_s": [
+        91.5,
+        89.3,
+        90.1
+      ],
+      "baseline_cold_s": 89.1,
+      "verified_elapsed_s": 88.3,
+      "ratio": 0.98,
+      "pixel_sha256": "6d5d56188bc00157ae92b70603354f87e598e7f9ba285047a2a8c617c40135f9",
+      "phash": "1100100111011011001101000100100111001111001001000011110010010011",
+      "note": "四次独立提交的 PNG 字节流完全相同，耗时波动 ±2%"
+    }
+  },
+  "requirements": {
+    "torch": "2.9.1+cu130",
+    "torchvision": "0.24.1+cu130",
+    "python": "3.12",
+    "cuda_build": "cu130",
+    "min_compute_cap": 8.9,
+    "notes": "cu130 是 RTX 50 系（sm_120）的必要条件，cu128 会出现 'PYTORCH CUDA VERSION BELOW 13.0' 并退回通用 kernel"
+  },
+  "files": [
+    {
+      "name": "flux1-dev-Q6_K.gguf",
+      "dir": "diffusion_models",
+      "size": 9857000736,
+      "sha256": "9566d56031d7f8de184bb5a0393073956ec4e28b32db3f860bd2b87edca04d13",
+      "kind": "gguf",
+      "url": "https://modelscope.cn/api/v1/models/AI-ModelScope/FLUX.1-dev-gguf/repo?Revision=master&FilePath=flux1-dev-Q6_K.gguf",
+      "mirror": "https://hf-mirror.com/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q6_K.gguf"
+    },
+    {
+      "name": "t5xxl_fp8_e4m3fn.safetensors",
+      "dir": "text_encoders",
+      "size": 4893934904,
+      "sha256": "7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09",
+      "kind": "safetensors",
+      "url": "https://modelscope.cn/api/v1/models/AI-ModelScope/flux_text_encoders/repo?Revision=master&FilePath=t5xxl_fp8_e4m3fn.safetensors",
+      "mirror": "https://hf-mirror.com/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors"
+    },
+    {
+      "name": "clip_l.safetensors",
+      "dir": "text_encoders",
+      "size": 246144152,
+      "sha256": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd",
+      "kind": "safetensors",
+      "url": "https://modelscope.cn/api/v1/models/AI-ModelScope/flux_text_encoders/repo?Revision=master&FilePath=clip_l.safetensors",
+      "mirror": "https://hf-mirror.com/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors"
+    },
+    {
+      "name": "ae.safetensors",
+      "dir": "vae",
+      "size": 335304388,
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "kind": "safetensors",
+      "url": "https://modelscope.cn/api/v1/models/Comfy-Org/Lumina_Image_2.0_Repackaged/repo?Revision=master&FilePath=split_files/vae/ae.safetensors",
+      "mirror": "https://hf-mirror.com/black-forest-labs/FLUX.1-dev/resolve/main/ae.safetensors"
+    }
+  ]
+}

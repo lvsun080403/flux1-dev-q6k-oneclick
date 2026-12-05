@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PowerShell parse check
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $bad = 1
+              Write-Host "::error file=$($_.FullName)::$($errors[0].Message)"
+            } else {
+              Write-Host "ok   $($_.Name)"
+            }
+          }
+          exit $bad
+
+      - name: Python syntax check
+        shell: pwsh
+        run: |
+          python -m py_compile gateway.py
+          Get-ChildItem tools -Filter *.py | ForEach-Object { python -m py_compile $_.FullName }
+          Write-Host "python ok"
+
+      - name: README relative links resolve
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($md in Get-ChildItem -Filter README*.md) {
+            $text = Get-Content $md.FullName -Raw -Encoding UTF8
+            [regex]::Matches($text, '\]\((?<p>[^)#:]+?)(?:#[^)]*)?\)') | ForEach-Object {
+              $p = $_.Groups['p'].Value.Trim()
+              if ($p -match '^(https?:|mailto:)' -or $p -eq '') { return }
+              $target = Join-Path $md.DirectoryName $p
+              if (-not (Test-Path -LiteralPath $target)) {
+                $bad = 1
+                Write-Host "::error file=$($md.Name)::missing target $p"
+              }
+            }
+          }
+          exit $bad
+
+      - name: Structure smoke test
+        shell: pwsh
+        run: |
+          foreach ($f in @('install.ps1','install.bat','verify.ps1','gateway.py','start.bat','stop.bat','status.bat','config/manifest.json','baseline/baseline.json')) {
+            if (-not (Test-Path -LiteralPath $f)) { Write-Host "::error::missing $f"; exit 1 }
+            Write-Host "ok   $f"
+          }

@@ -1,0 +1,23 @@
+# runtime / local state
+api-key.txt
+run/
+outputs/
+config/install.stamp.json
+*.log
+
+# model weights (never commit)
+models/
+*.gguf
+*.safetensors
+*.ckpt
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os
+Thumbs.db
+desktop.ini
+.DS_Store

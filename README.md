@@ -4,7 +4,7 @@
 
 **Double-click once. End up with FLUX.1-dev running on a 12 GB laptop GPU, plus an OpenAI-compatible endpoint that any chat client or agent can use.**
 
-[中文说明](README.zh-CN.md) · [Performance](#performance) · [Triple verification](#triple-verification) · [API](#use-it-from-any-openai-client) · [Troubleshooting](#troubleshooting)
+[中文说明](README.zh-CN.md) · [Performance](#performance) · [Prompt cookbook](examples/prompts.md) · [Triple verification](#triple-verification) · [API](#use-it-from-any-openai-client) · [Troubleshooting](#troubleshooting)
 
 <p>
 <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows&logoColor=white">
@@ -13,6 +13,8 @@
 <img alt="OpenAI compatible" src="https://img.shields.io/badge/API-OpenAI%20compatible-2ea44f">
 <img alt="Verified" src="https://img.shields.io/badge/output-bit--exact-0ea5e9">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+<img alt="CI" src="https://github.com/lvsun080403/flux1-dev-q6k-oneclick/actions/workflows/ci.yml/badge.svg">
+<img alt="Release" src="https://img.shields.io/github/v/release/lvsun080403/flux1-dev-q6k-oneclick?label=release">
 </p>
 
 > **Measured, not estimated:** 1024×1024 / 20 steps in **90.1 s** steady state on an RTX 5070 Ti Laptop (12 GB), torch 2.9.1+cu130. Four independent runs produced **byte-identical PNGs**.

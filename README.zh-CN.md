@@ -4,7 +4,7 @@
 
 **双击一次，12 GB 笔记本显卡跑起 FLUX.1-dev，并附一个任何客户端都能接的 OpenAI 兼容端点。**
 
-[English](README.md) · [实测性能](#实测性能) · [三重验证](#三重交叉验证) · [API 用法](#接进任何-openai-客户端) · [排错](#排错)
+[English](README.md) · [实测性能](#实测性能) · [提示词手册](examples/prompts.md) · [三重验证](#三重交叉验证) · [API 用法](#接进任何-openai-客户端) · [排错](#排错)
 
 <p>
 <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows&logoColor=white">
@@ -13,6 +13,8 @@
 <img alt="OpenAI 兼容" src="https://img.shields.io/badge/API-OpenAI%20兼容-2ea44f">
 <img alt="可复现" src="https://img.shields.io/badge/出图-逐位一致-0ea5e9">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+<img alt="CI" src="https://github.com/lvsun080403/flux1-dev-q6k-oneclick/actions/workflows/ci.yml/badge.svg">
+<img alt="Release" src="https://img.shields.io/github/v/release/lvsun080403/flux1-dev-q6k-oneclick?label=release">
 </p>
 
 > **实测，不是估算：** RTX 5070 Ti Laptop 12 GB + torch 2.9.1+cu130，1024×1024 / 20 步稳态 **90.1 秒**。同一 seed 连跑四次，PNG 字节流完全相同。

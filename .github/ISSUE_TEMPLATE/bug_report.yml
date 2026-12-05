@@ -1,0 +1,51 @@
+name: Bug report
+description: Something failed to install, start or render
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: run `.\status.bat` and attach the tail of `run\install.log` / `run\gateway.log`.
+        Most reports are one of: driver < 570, torch not exactly the pinned build, or a truncated weight download.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command, expected result, actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log tail
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and VRAM
+      placeholder: RTX 5070 Ti Laptop 12 GB
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: NVIDIA driver version
+      placeholder: 581.xx
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: torch / python
+      placeholder: torch 2.9.1+cu130 / Python 3.12
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows build
+      placeholder: Windows 11 26200
+    validations:
+      required: true
